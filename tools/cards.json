@@ -1,5 +1,12 @@
 [
  {
+  "slug": "celebrity-therapist",
+  "title": "BakBak Bots: Celebrity Persona Therapist",
+  "goal": "Product Building",
+  "desc": "Hackathon build: vent to a parody celebrity therapist by voice, hear in-character advice out loud and leave with a shareable Session Prescription. Live at emergent-hack.vercel.app.",
+  "img": "assets/case/celebrity-therapist/01.png"
+ },
+ {
   "slug": "gatepass",
   "title": "Gatepass: OAuth Approval Guides for Developers",
   "goal": "Product Building",

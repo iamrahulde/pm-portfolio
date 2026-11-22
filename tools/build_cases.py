@@ -5,6 +5,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'tools', 'notion')
 API = 'https://grape-frog-a9c.notion.site/api/v3/getSignedFileUrls'
 PROJECTS = [
+ ('celebrity-therapist',None,'BakBak Bots: Celebrity Persona Therapist','Product Building','Hackathon build: vent to a parody celebrity therapist by voice, hear in-character advice out loud and leave with a shareable Session Prescription. Live at emergent-hack.vercel.app.'),
  ('gatepass','gatepass','Gatepass: OAuth Approval Guides for Developers','Product Building','Searchable OAuth setup guides with real wait times, blocker fallbacks and agent-vs-human steps, plus a live AI agent that writes guides for any app. Live at oauth-assignment.vercel.app.'),
  ('zeta-pluxee','zeta-pluxee','Zeta: Pluxee Split Payments Case Study','New Feature PRD','Split checkout for Pluxee meal cards, so food goes on Pluxee and the rest on UPI or a card: research, MoSCoW, wireframes, technical design and rollout.'),
  ('brandfolio-ai','brandfolio-full','Brandfolio AI','Product Building','Two-sided platform connecting early-stage brands with creators: product, wireframes, live site and go-to-market plan.'),
@@ -143,6 +144,15 @@ def main():
     os.makedirs(f'{ROOT}/work', exist_ok=True)
     cards = []
     for n, (slug, src, title, goal, desc) in enumerate(PROJECTS):
+        nx = PROJECTS[(n + 1) % len(PROJECTS)]
+        if src is None:  # hand-written page (no Notion source): keep it, only refresh its number and next link
+            f = f'{ROOT}/work/{slug}.html'; page = open(f).read()
+            page = re.sub(r'(<p class="ckick">)\d\d( / )', lambda m: f'{m.group(1)}{n+1:02d}{m.group(2)}', page, count=1)
+            page = re.sub(r'<nav class="cnext">.*?</nav>', f'<nav class="cnext"><a href="{nx[0]}.html"><small>Next case study</small><span>{html.escape(nx[2])} →</span></a></nav>', page, count=1, flags=re.S)
+            open(f, 'w').write(page)
+            cards.append({'slug':slug,'title':title,'goal':goal,'desc':desc,'img':f'assets/case/{slug}/01.png'})
+            print(f'{slug:20} (hand-written, kept)')
+            continue
         d = json.load(open(f'{SRC}/{src}.json')); pg = Page(slug, d['blocks'])
         body = pg.render(pg.get(d['id']).get('content', []))
         if src == 'brandfolio-full':
@@ -151,7 +161,6 @@ def main():
             body = intro + body
         body = re.sub(r'<aside class="callout">\s*<span></span><div></div></aside>', '', body)
         toc = ''.join(f'<a href="#{h}">{html.escape(t)}</a>' for h, t in pg.toc if t)
-        nx = PROJECTS[(n + 1) % len(PROJECTS)]
         page = TPL.format(title=html.escape(title), desc=html.escape(desc), num=f'{n+1:02d}', goal=html.escape(goal), toc=toc, body=body, nslug=nx[0], ntitle=html.escape(nx[2]), nurl='https://grape-frog-a9c.notion.site/'+d['id'].replace('-',''), mermaid=MERMAID if 'class="mermaid"' in body else '')
         open(f'{ROOT}/work/{slug}.html', 'w').write(page)
         cards.append({'slug':slug,'title':title,'goal':goal,'desc':desc,'img':(pg.first_img or '').replace('../','')})
