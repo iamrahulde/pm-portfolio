@@ -5,6 +5,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'tools', 'notion')
 API = 'https://grape-frog-a9c.notion.site/api/v3/getSignedFileUrls'
 PROJECTS = [
+ ('swiggy-meal-pass',None,'Swiggy Campus Meal Pass: Group Meals for Hostel Students','Product Building','Food for Thought 2.0 entry: prepaid wallets, 10-meal group orders in 1.5-hour windows, kitchen and rider pooling, and AI complaint checks, with a clickable prototype built on Swiggy MCP.'),
  ('celebrity-therapist',None,'BakBak Bots: Celebrity Persona Therapist','Product Building','Hackathon build: vent to a parody celebrity therapist by voice, hear in-character advice out loud and leave with a shareable Session Prescription. Live at emergent-hack.vercel.app.'),
  ('gatepass','gatepass','Gatepass: OAuth Approval Guides for Developers','Product Building','Searchable OAuth setup guides with real wait times, blocker fallbacks and agent-vs-human steps, plus a live AI agent that writes guides for any app. Live at oauth-assignment.vercel.app.'),
  ('zeta-pluxee','zeta-pluxee','Zeta: Pluxee Split Payments Case Study','New Feature PRD','Split checkout for Pluxee meal cards, so food goes on Pluxee and the rest on UPI or a card: research, MoSCoW, wireframes, technical design and rollout.'),

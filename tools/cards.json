@@ -1,5 +1,12 @@
 [
  {
+  "slug": "swiggy-meal-pass",
+  "title": "Swiggy Campus Meal Pass: Group Meals for Hostel Students",
+  "goal": "Product Building",
+  "desc": "Food for Thought 2.0 entry: prepaid wallets, 10-meal group orders in 1.5-hour windows, kitchen and rider pooling, and AI complaint checks, with a clickable prototype built on Swiggy MCP.",
+  "img": "assets/case/swiggy-meal-pass/01.png"
+ },
+ {
   "slug": "celebrity-therapist",
   "title": "BakBak Bots: Celebrity Persona Therapist",
   "goal": "Product Building",
