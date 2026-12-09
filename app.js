@@ -486,7 +486,7 @@
       if (since > 1500) setPhase('ring');
     }
 
-    if (S.phase !== 'idle') { stepSwarm(Math.min(dt, .033)); draw(); }
+    // Cursor swarm is switched off: the page builds without on-screen agents
     requestAnimationFrame(frame);
   };
 

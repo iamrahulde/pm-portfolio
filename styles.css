@@ -259,6 +259,7 @@ footer{padding:7rem var(--pad) 3.4rem}
 /* Agent status bar */
 .dock{position:fixed;left:0;right:0;bottom:2rem;z-index:70;display:none;justify-content:center;pointer-events:none}.js .dock{display:flex}
 .dock.gone{display:none!important}
+#swarm,.pill,.bp .tag{display:none!important}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:1.2rem;height:4rem;padding:0 1rem 0 1.4rem;background:rgba(16,17,23,.92);border:1px solid #23252e;border-radius:1rem;box-shadow:0 1rem 3rem rgba(0,0,0,.55);backdrop-filter:blur(10px);font:600 1.1rem/1 "Inter Tight",sans-serif;color:#d4d2d6;white-space:nowrap}
 .avs{display:flex}.avs i{width:1.5rem;height:1.5rem;border-radius:50%;margin-left:-.5rem;border:2px solid #101117;background:#5fe3d4}.avs i:first-child{margin-left:0}.avs i:nth-child(2){background:#ff8fa0}.avs i:nth-child(3){background:#8fa2ff}.avs i:nth-child(4){background:#f7c86a}.avs i:nth-child(5){background:#e8e6ea}
 .sep{margin:0 .8rem;color:#55535c}
