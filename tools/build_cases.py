@@ -68,7 +68,7 @@ class Page:
                 open(path, 'wb').write(urllib.request.urlopen(urllib.request.Request(url, headers={'user-agent':'Mozilla/5.0'}), timeout=60).read())
             src = f'../assets/case/{self.slug}/{name}'
         # Images hosted in this repo (raw GitHub, used so Notion can show them) load locally on the site.
-        src = src.replace('https://raw.githubusercontent.com/rahul002xxfsh/Portfolio-Rahul/main/', '../')
+        src = src.replace('https://raw.githubusercontent.com/iamrahulde/pm-portfolio/main/', '../')
         self.first_img = self.first_img or src
         alt = html.escape(re.sub('<[^>]+>', '', cap)) or 'Case study image'
         return f'<figure><img src="{html.escape(src, True)}" alt="{alt}" loading="lazy">' + (f'<figcaption>{cap}</figcaption>' if cap else '') + '</figure>'
