@@ -1,5 +1,12 @@
 [
  {
+  "slug": "goaldate",
+  "title": "GoalDate: Goal-First Investing for Groww",
+  "goal": "Product Building",
+  "desc": "PMx 2027 case entry: say what you want to buy and by when, and get a monthly amount, a safe split and one clear decision when prices, markets or income change. Live at goaldate.vercel.app.",
+  "img": "assets/case/goaldate/01.png"
+ },
+ {
   "slug": "swiggy-meal-pass",
   "title": "Swiggy Campus Meal Pass: Group Meals for Hostel Students",
   "goal": "Product Building",

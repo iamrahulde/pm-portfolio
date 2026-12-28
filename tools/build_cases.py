@@ -5,6 +5,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'tools', 'notion')
 API = 'https://grape-frog-a9c.notion.site/api/v3/getSignedFileUrls'
 PROJECTS = [
+ ('goaldate',None,'GoalDate: Goal-First Investing for Groww','Product Building','PMx 2027 case entry: say what you want to buy and by when, and get a monthly amount, a safe split and one clear decision when prices, markets or income change. Live at goaldate.vercel.app.'),
  ('swiggy-meal-pass',None,'Swiggy Campus Meal Pass: Group Meals for Hostel Students','Product Building','Food for Thought 2.0 entry: prepaid wallets, 10-meal group orders in 1.5-hour windows, kitchen and rider pooling, and AI complaint checks, with a clickable prototype built on Swiggy MCP.'),
  ('celebrity-therapist',None,'BakBak Bots: Celebrity Persona Therapist','Product Building','Hackathon build: vent to a parody celebrity therapist by voice, hear in-character advice out loud and leave with a shareable Session Prescription. Live at emergent-hack.vercel.app.'),
  ('gatepass','gatepass','Gatepass: OAuth Approval Guides for Developers','Product Building','Searchable OAuth setup guides with real wait times, blocker fallbacks and agent-vs-human steps, plus a live AI agent that writes guides for any app. Live at oauth-assignment.vercel.app.'),
